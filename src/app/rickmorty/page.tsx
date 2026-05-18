@@ -1,4 +1,3 @@
- 
 import Link from "next/link";
 import Image from "next/image";
 import { RickMortyResponse, SimpleCharacter } from "../../types/rickmorty";
@@ -14,7 +13,7 @@ async function getCharacters(): Promise<SimpleCharacter[]> {
       `https://rickandmortyapi.com/api/character?page=${page}`,
       { cache: "force-cache" }
     );
-    if (!res.ok) throw new Error("Error al cargar personajes");
+    if (!res.ok) break;
     const data: RickMortyResponse = await res.json();
     data.results.forEach((c) =>
       allCharacters.push({ id: c.id, name: c.name, image: c.image, status: c.status })
